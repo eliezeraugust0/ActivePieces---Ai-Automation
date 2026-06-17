@@ -11,6 +11,9 @@ export enum FlowStatus {
     DISABLED = 'DISABLED',
 }
 
+export const FlowPriority = z.enum(['critical', 'high', 'medium', 'low', 'veryLow', 'lowest'])
+export type FlowPriority = z.infer<typeof FlowPriority>
+
 export enum FlowOperationStatus {
     NONE = 'NONE',
     DELETING = 'DELETING',
@@ -21,6 +24,8 @@ export enum FlowOperationStatus {
 }
 
 export const flowExecutionStateKey = (flowId: FlowId) => `flow-execution-state:${flowId}`
+
+export const flowPriorityRedisKey = (flowId: FlowId) => `flow-priority:${flowId}`
 
 export type FlowExecutionState = {
     exists: false
